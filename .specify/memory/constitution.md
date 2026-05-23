@@ -1,50 +1,71 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 1.0.0 -> 1.0.1
+Modified principles:
+- I. Confirm Before Action (NON-NEGOTIABLE) -> 一、执行前必须确认（不可妥协）
+- II. DRY by Default -> 二、默认遵循 DRY
+- III. Clean Naming -> 三、命名整洁
+- IV. Flat Structure -> 四、结构保持扁平
+- V. Main Entry Convention -> 五、主入口约定
+Added sections:
+- None
+Removed sections:
+- None
+Templates requiring updates:
+- none
+Follow-up TODOs:
+- None
+-->
+# gomoku-minimax-engine 宪章
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### 一、执行前必须确认（不可妥协）
+任何命令、文件修改、测试执行、脚本运行、依赖调整、Git 操作或结构变更，
+都必须先得到用户明确确认后才能进行。发起确认前，必须说明将修改什么、
+为什么要改、涉及哪些文件或命令，以及预期结果。如果确认信息不明确或不完整，
+则必须停止，等待用户再次确认。
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### 二、默认遵循 DRY
+代码库中的规则、算法决策和公共工具必须保持单一权威来源。重复逻辑、
+重复常量和复制出来的控制流程都属于缺陷，扩展功能前应优先消除重复并提取复用。
+除非存在明确且可说明的理由，否则不得并行维护多份等价实现。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### 三、命名整洁
+文件、模块、类、函数、变量和测试名称必须具备描述性、一致性和可预测性。
+只有在领域内公认且不会产生歧义时，才允许使用缩写。命名本身应尽量直接表达用途，
+不能依赖周围注释才能理解。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### 四、结构保持扁平
+项目结构必须保持浅层、直观、易于扫描。新增目录、模块或抽象层时，
+如果只是增加嵌套而没有明确收益，就必须给出理由。应优先选择少量且命名清晰的模块，
+而不是层级很深的目录树或过度拆分的包装层。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### 五、主入口约定
+本项目的主执行入口文件必须命名为 `main.py`。只有在确有需要时，
+才允许增加额外的运行脚本或适配层，并且这些附加入口必须委托给主入口，
+不能重新定义一套独立启动逻辑。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## 项目约束
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+本项目默认采用紧凑的 Python 结构，使用清晰的顶层入口、聚焦职责的模块，
+并尽量减少结构噪音。新增功能时必须保持 DRY 边界，避免无必要的框架式目录膨胀，
+并让关联逻辑尽量靠近。如果某次变更确实需要更深层级或并行实现，
+则必须在方案中说明为什么更简单的结构不足以满足需求。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## 流程与审查
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+每一项有实际影响的工作都必须从提案和确认开始。规格、计划、任务清单和实现说明中，
+都必须明确标出哪些操作需要用户确认后才能执行。测试、脚本和 Git 动作并不因为被列入
+任务就自动获得许可，在得到用户当次明确批准前仍然视为禁止执行。审查时应优先判断
+结构是否足够简单、命名是否清晰、重复逻辑是否已经收敛，再决定是否接受额外复杂度。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+## 治理规则
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+当默认工作流捷径与用户确认要求冲突时，以本宪章为准。任何修订都必须记录在本文件中，
+说明修改理由，并在必要时同步更新受影响模板后再继续后续工作。治理版本号遵循语义化规则：
+不兼容的原则变化记为 MAJOR，新增原则或明显扩展规则记为 MINOR，纯澄清或语言整理记为
+PATCH。对规格、计划、任务和实现的合规检查，必须验证用户确认门禁、DRY 执行情况、
+命名清晰度、结构简洁性，以及 `main.py` 主入口的一致性。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**版本**: 1.0.1 | **批准日期**: 2026-05-22 | **最后修订**: 2026-05-22

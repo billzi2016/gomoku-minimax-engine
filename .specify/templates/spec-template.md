@@ -98,6 +98,20 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+## Implementation Constraints *(mandatory)*
+
+- **IC-001 Approval Gate**: List every expected command, file edit, test run,
+  script, dependency change, or Git action that will require explicit user
+  approval before execution. If none are anticipated yet, state that clearly.
+- **IC-002 DRY Plan**: Identify the logic, configuration, constants, or rules
+  that must remain single-source to avoid duplication.
+- **IC-003 Naming Plan**: State the naming pattern for new files, modules,
+  classes, functions, and tests.
+- **IC-004 Structure Plan**: Show the intended paths and justify any nesting
+  deeper than one directory below `src/`.
+- **IC-005 Entry Point**: If the feature affects startup or execution flow,
+  describe how `main.py` remains the primary entry point.
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]

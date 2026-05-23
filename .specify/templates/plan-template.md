@@ -40,7 +40,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- User approval gates are identified for every planned command, file edit, test
+  run, script execution, dependency change, and Git action.
+- Repeated logic, duplicated constants, and shared algorithm rules have a single
+  planned source of truth.
+- Proposed file, module, and symbol names are explicit, consistent, and easy to
+  scan.
+- The planned structure stays shallow; any added nesting or abstraction layers
+  are explicitly justified.
+- The runtime entry path preserves `main.py` as the primary executable entry
+  point, and any secondary runners delegate to it.
 
 ## Project Structure
 
@@ -59,49 +68,25 @@ specs/[###-feature]/
 ### Source Code (repository root)
 <!--
   ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  for this feature. Keep the structure shallow by default. Any new nesting or
+  wrapper layer must be justified in Constitution Check and Complexity Tracking.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+main.py
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── [module_a].py
+├── [module_b].py
+├── [module_c].py
+└── [shared].py
 
 tests/
-├── contract/
 ├── integration/
 └── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: [Document the selected structure, explain how it stays
+shallow, and identify any justified deviations]
 
 ## Complexity Tracking
 

@@ -1,5 +1,7 @@
 Codex配合GitHub speckit很垃圾 一定要盯住了 不然管不住 就写出来一堆垃圾 这也是codex他没有claude code那种强制需要你同意git diff的设计问题(这个主要给原型工程师使用 可以说 并不好用)
 
+另外当前文件目录中包含了spec 我认为 spec也是project的一部分,所以也弄上来了,但是实际提交工程的时候 不应该这么做
+
 # Speckit 使用心得
 
 本文记录一次从安装 `specify-cli` 到在 `Codex` 中实际使用 `Speckit` 的完整过程，并结合当前目录的实践结果，说明常见命令形式和容易踩坑的地方。
